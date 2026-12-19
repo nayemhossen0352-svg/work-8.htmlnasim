@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Business Card</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f0f4fa 0%, #d9e2ef 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .business-card {
+      max-width: 900px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2.5rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.12), 0 10px 25px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .business-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .profile-section {
+      flex: 1.1;
+      min-width: 280px;
+      background: linear-gradient(135deg, #1e2b4f 0%, #213555 100%);
+      color: white;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .profile-image {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 12px 20px -8px rgba(0, 0, 0, 0.4);
+      margin-bottom: 1.5rem;
+      transition: all 0.3s;
+      background: #fff;
+    }
+
+    .profile-image:hover {
+      transform: scale(1.02);
+      border-color: #a0c0e8;
+    }
+
+    .name {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      line-height: 1.2;
+      margin-bottom: 0.4rem;
+      word-break: break-word;
+    }
+
+    .designation {
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.1);
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      margin-bottom: 2rem;
+      letter-spacing: 0.3px;
+    }
+
+    .divider-light {
+      width: 60px;
+      height: 3px;
+      background: #5f8bcb;
+      border-radius: 4px;
+      margin: 1rem auto 1.5rem auto;
+    }
+
+    .contact-section {
+      flex: 1.9;
+      min-width: 300px;
+      background: #ffffff;
+      padding: 2.5rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-heading {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      color: #5b6e8c;
+      margin-bottom: 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-heading i {
+      font-size: 1rem;
+      color: #2c3e6d;
+    }
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .contact-item:hover {
+      transform: translateX(6px);
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      background: #eef3fc;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #1e3a6b;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .contact-item:hover .contact-icon {
+      background: #1e3a6b;
+      color: white;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .contact-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #6f7f9a;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-value {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #0b1e3b;
+      word-break: break-word;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    a.contact-value:hover {
+      color: #1e3a6b;
+      text-decoration: underline;
+    }
+
+    .social-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #5b6e8c;
+      margin-bottom: 0.9rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #f1f6fe;
+      color: #1e3a6b;
+      font-size: 1.4rem;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.02);
+      position: relative;
+    }
+
+    .social-link:hover {
+      background: #1e3a6b;
+      color: white;
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 12px 18px -8px rgba(30, 58, 107, 0.4);
+    }
+
+    .social-link::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      bottom: 110%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0b1e3b;
+      color: white;
+      font-size: 0.7rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 20px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .social-link:hover::after {
+      opacity: 1;
+    }
+
+    @media (max-width: 650px) {
+      .business-card { border-radius: 2rem; }
+      .profile-section { padding: 2rem 1.5rem; }
+      .contact-section { padding: 2rem 1.8rem; }
+      .name { font-size: 1.9rem; }
+      .contact-icon { width: 44px; height: 44px; font-size: 1.3rem; }
+      .social-link { width: 44px; height: 44px; font-size: 1.3rem; }
+      .contact-value { font-size: 1rem; }
+    }
+
+    @media (max-width: 420px) {
+      body { padding: 0.8rem; }
+      .profile-image { width: 130px; height: 130px; }
+      .name { font-size: 1.7rem; }
+      .designation { font-size: 1rem; }
+      .contact-item { gap: 0.8rem; }
+      .contact-icon { width: 40px; height: 40px; font-size: 1.1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="business-card">
+    <div class="profile-section">
+      <!-- ✅ আপনার আপলোড করা ছবি এখানে বসানো হয়েছে -->
+      <img 
+        src="profile.jpg" 
+        alt="Profile Photo of Nayem Hosse" 
+        class="profile-image"
+      >
+      <h1 class="name">Nayem Hosse</h1>
+      <div class="designation">Company Owner</div>
+      <div class="divider-light"></div>
+    </div>
+
+    <div class="contact-section">
+      <div class="contact-heading">
+        <i class="fas fa-address-card"></i> 
+        <span>Contact & Connect</span>
+      </div>
+
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+          <div class="contact-info">
+            <span class="contact-label">Phone</span>
+            <a href="tel:01627635851" class="contact-value">01627635851</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-info">
+            <span class="contact-label">Email</span>
+            <a href="mailto:nayemossen0352@gmail.com" class="contact-value">nayemossen0352@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="social-label">Find me on</div>
+      <div class="social-links">
+        <a href="#" class="social-link" data-tooltip="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener">
+          <i class="fab fa-linkedin-in"></i>
+        </a>
+        <a href="#" class="social-link" data-tooltip="Twitter / X" aria-label="Twitter" target="_blank" rel="noopener">
+          <i class="fab fa-x-twitter"></i>
+        </a>
+        <a href="#" class="social-link" data-tooltip="Instagram" aria-label="Instagram" target="_blank" rel="noopener">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="#" class="social-link" data-tooltip="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="#" class="social-link" data-tooltip="Dribbble" aria-label="Dribbble" target="_blank" rel="noopener">
+          <i class="fab fa-dribbble"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      console.log('📇 Digital Business Card loaded – ready to connect!');
+      document.querySelectorAll('.social-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          if (link.getAttribute('href') === '#') {
+            e.preventDefault();
+            console.log(`🔗 Social link (${link.getAttribute('data-tooltip')}) placeholder – replace with real URL.`);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
